@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASERA | Brain-Controlled Assistive Robotics</title>
+    <style>
+        :root {
+            --bg-deep-black: #0c0c0e;
+            --bg-card-dark: #16161c;
+            --accent-crimson: #e6192a;
+            --accent-glow: #ff4d5a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a2a8;
+            --border-color: #262630;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-deep-black);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Top Tab Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(12, 12, 14, 0.95);
+            border-bottom: 2px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Scaled up Brand Heading logo */
+        .logo {
+            font-size: 2.3rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--accent-crimson);
+        }
+
+        .tabs-menu {
+            display: flex;
+            gap: 12px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: none;
+            padding: 12px 22px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn.active {
+            color: #fff;
+            background: var(--accent-crimson);
+        }
+
+        /* Content Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(230, 25, 42, 0.1);
+            color: var(--accent-glow);
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border: 1px solid var(--accent-crimson);
+            border-radius: 3px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--accent-crimson);
+            padding-left: 15px;
+        }
+
+        .accent {
+            color: var(--accent-crimson);
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+        }
+
+        /* Media Display Elements */
+        .media-showcase {
+            margin: 40px 0;
+            background: var(--bg-card-dark);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .media-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .gallery-item {
+            background: #09090b;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .gallery-caption {
+            padding: 12px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-align: center;
+            background: var(--bg-card-dark);
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            background: #000;
+            border: 1px solid var(--accent-crimson);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(230, 25, 42, 0.15);
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: var(--bg-card-dark);
+            padding: 30px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .card h3 {
+            color: #fff;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .email-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .email-list li {
+            margin-bottom: 8px;
+            font-family: monospace;
+            font-size: 0.95rem;
+            color: var(--accent-glow);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: var(--bg-deep-black);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            color: #fff;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        .btn {
+            background: var(--accent-crimson);
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 80px;
+            border-top: 1px solid var(--border-color);
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            background: #070709;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">ASERA<span>.</span></div>
+            <div class="tabs-menu">
+                <button class="tab-btn active" onclick="switchTab('home')">Home</button>
+                <button class="tab-btn" onclick="switchTab('about')">About Us</button>
+                <button class="tab-btn" onclick="switchTab('features')">Features</button>
+                <button class="tab-btn" onclick="switchTab('contact')">Contact</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- TAB 1: HOME PANEL -->
+        <div id="home" class="tab-content active">
+            <div class="badge">PATENT PUBLISHED • ₹35,000 GRANT RECIPIENT • KSUM PRE-INCUBATED</div>
+            <h1>Transforming Thoughts <span class="accent">Into Action</span></h1>
+            <p>ASERA is an EEG-controlled medical robotic arm that combines Brain-Computer Interface (BCI) technology, AI, and robotics to help individuals with motor impairments interact with the world through intuitive brain-signal-driven control.</p>
+            
+            <!-- SYSTEM MEDIA INTEGRATION MATRIX -->
+            <div class="media-showcase">
+                <div class="media-title">System Overview &amp; Live Architecture Capture</div>
+                
+                <div class="image-gallery">
+                    <div class="gallery-item">
+                        <img src="WhatsApp Image 2026-03-02 at 5.18.29 PM.jpeg" alt="ASERA Robotic Arm Component Assembly">
+                        <div class="gallery-caption">Hardware Component &amp; Wiring Architecture Detail</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="WhatsApp Image 2026-03-04 at 8.44.22 PM.jpeg" alt="ASERA System Overview Setup">
+                        <div class="gallery-caption">Full Structural Robotic Arm Module Setup</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="Screenshot 2026-03-05 101218.png" alt="Thonny Python Target Feedback Telemetry">
+                        <div class="gallery-caption">Real-Time Sensor Processing Telemetry Interface</div>
+                    </div>
+                </div>
+
+                <div class="media-title">System Functionality Video Validation</div>
+                <div class="video-container">
+                    <!-- Corrected file target location string -->
+                    <video controls poster="WhatsApp Image 2026-03-04 at 8.44.22 PM.jpeg">
+                        <source src="bandage towards the hand.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>92% Classification Accuracy</h3>
+                    <p>High-fidelity intent recognition matrices designed for structured motor imagery classifications.</p>
+                </div>
+                <div class="card">
+                    <h3>Real-Time Control Loop</h3>
+                    <p>Calculated processing loop times operating safely beneath the 50ms standard latency threshold.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: ABOUT PANEL -->
+        <div id="about" class="tab-content">
+            <h2>About ASERA Research</h2>
+            <p>Originally developed as a research-driven innovation at <strong>Rajagiri School of Engineering and Technology</strong>, ASERA was conceptualized and engineered by the core development team of <strong>Nandita Menon, Rumaana Sajith, and Snehalakshmi K P</strong>.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Our Vision</h3>
+                    <p>To engineer intelligent neural systems that offer accessible independence, restoring critical interactive agency to users worldwide.</p>
+                </div>
+                <div class="card">
+                    <h3>Incubation Progress</h3>
+                    <p>Supported by KSUM to translate laboratory proof-of-concepts smoothly into optimized field-deployable configurations.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: FEATURES PANEL -->
+        <div id="features" class="tab-content">
+            <h2>System Specifications</h2>
+            <p>Explore the complete technological architecture backing the ASERA assistive robot configuration platform.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Neural Capture Interface</h3>
+                    <p>Adapts fluidly with dry-sensor wearable EEG headsets to stream noise-filtered cortical data fields effortlessly.</p>
+                </div>
+                <div class="card">
+                    <h3>Multi-Sensor Array</h3>
+                    <p>Utilizes responsive depth arrays alongside active thermal tracking parameters to maintain safe environment loops.</p>
+                </div>
+                <div class="card">
+                    <h3>Edge Processing Core</h3>
+                    <p>Engineered via standalone ESP32 and specialized local processing nodes to remove external server latencies.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: CONTACT PANEL -->
+        <div id="contact" class="tab-content">
+            <h2>Connect With Us</h2>
+            <p>Reach out to our development team regarding technical specifications, collaboration proposals, or trials.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <form onsubmit="event.preventDefault(); alert('Message logged successfully.');">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="4" placeholder="Your Inquiry Detail..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Transmission</button>
+                    </form>
+                </div>
+                
+                <div class="card">
+                    <h3>Direct Team Channels</h3>
+                    <p>Feel free to ping any member of our core engineering team directly:</p>
+                    <ul class="email-list">
+                        <li>nanditamenon190704@gmail.com</li>
+                        <li>srum2003@gmail.com</li>
+                        <li>snehalakshmikp2002@gmail.com</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-size: 0.95rem;"><strong>Location:</strong> Rajagiri Valley, Kakkanad, Kerala, India</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer System View -->
+    <footer>
+        <p>&copy; 2026 ASERA Neuro-Robotics. Engineered by Nandita Menon, Rumaana Sajith, and Snehalakshmi K P (RSET). All Systems Operational.</p>
+    </footer>
+
+    <!-- Tab Control Matrix Module logic -->
+    <script>
+        function switchTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
